@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كتالوج الصفا</title>
+<meta name="theme-color" content="#0b1f3f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كتالوج الصفا">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:18px;line-height:1.5;background:#f3f4f7;color:#14213d;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:10;background:#0b1f3f;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;box-shadow:0 2px 8px #0004}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:10px}
+.brand b{font-size:21px;display:block;color:#d4af37}
+.brand small{font-size:14px;opacity:.85}
+.search{width:100%;margin-top:10px;font:inherit;font-size:18px;padding:13px 14px;border:0;border-radius:12px;background:#fff;color:#14213d}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:17px;padding:10px 18px;border-radius:999px;border:1px solid #d4af3788;background:transparent;color:#fff}
+.chip.on{background:#d4af37;color:#0b1f3f;font-weight:700}
+.list{padding:14px;display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001;display:block;color:inherit;text-decoration:none}
+.ph{width:100%;aspect-ratio:4/5;max-height:70vh;object-fit:cover;display:block;background:#0b1f3f}
+.noph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0b1f3f,#1d3a6b);display:flex;align-items:center;justify-content:center;color:#d4af37;font-size:54px}
+.cb{padding:14px 16px 16px}
+.pr{font-size:26px;font-weight:800;color:#0b1f3f}
+.ti{font-size:19px;font-weight:700;margin:2px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.tag{background:#eef1f7;border-radius:8px;padding:5px 11px;font-size:16px}
+.code{float:left;direction:ltr;background:#d4af37;color:#0b1f3f;font-weight:800;font-size:15px;padding:4px 10px;border-radius:8px}
+.empty{padding:40px 20px;text-align:center;color:#667}
+.det{padding-bottom:20px}
+.bar{position:sticky;top:0;z-index:10;background:#0b1f3f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;display:flex;align-items:center;gap:6px}
+.bar button{font:inherit;font-size:20px;color:#fff;background:transparent;border:0;padding:10px 14px}
+.bar span{font-weight:700;direction:ltr;color:#d4af37;font-size:19px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;direction:ltr;background:#000}
+.gal img{flex:none;width:100%;scroll-snap-align:center;max-height:80vh;object-fit:contain}
+.dots{text-align:center;padding:8px;color:#778;font-size:15px}
+.box{background:#fff;margin:12px 14px;border-radius:16px;padding:16px}
+.box h2{margin:0 0 8px;font-size:20px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef}
+.row:last-child{border:0}.row b{text-align:left}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 14px}
+.btn{display:block;text-align:center;font:inherit;font-size:19px;font-weight:700;padding:15px;border-radius:14px;border:0;text-decoration:none;color:#fff;background:#0b1f3f}
+.btn.wa{background:#1fa855}.btn.yt{background:#d62828}.btn.cp{background:#d4af37;color:#0b1f3f}
+.full{grid-column:1/-1}
+.foot{text-align:center;color:#778;font-size:14px;padding:10px}
+@media(min-width:760px){.list{grid-template-columns:repeat(2,1fr);max-width:1100px;margin:auto}.det{max-width:760px;margin:auto}}
+@media(min-width:1100px){.list{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var PHONE="01068405051",WA="201068405051",CO="شركة الصفا للمقاولات والاستثمار العقاري";
+var U=[
+{code:"ALSAFA-006",area:135,dist:"الحي الخامس",loc:"عقد ثاني، منطقة الفيلات، بالقرب من مسجد ناصر بن حمد",beds:3,baths:2,floor:"الدور الثاني بأسانسير",det:"تشطيب ألترا سوبر لوكس وحصة من الأرض، طرقة توزيع، مطبخ، بلكونة، مرافق منفصلة (عداد مياه خاص، غاز، عداد كهرباء، تليفون أرضي)، عمارة جديدة أول ساكن، فيو مفتوح",price:3250000,date:"2026-12-01",n:5,pre:"006",yt:"bEAUZFKGtVU",note:"فيها توكيلين"},
+{code:"ALSAFA-004",area:110,dist:"الحي الثاني",loc:"المجاورة الثانية",beds:2,baths:1,floor:"الدور الرابع، شقتين في الدور، من غير أسانسير",det:"الشقتين على الشارع، الأوضة والريسبشن على الشارع الرئيسي والأوضة الكبيرة على الجاردن",price:2800000,date:"2026-12-01",n:5,pre:"004",yt:"ACT6taypv-A"},
+{code:"ALSAFA-003",area:115,dist:"الحي الرابع",loc:"مجاورة أولى، دقيقة من المحور المركزي، بجوار جميع الخدمات",beds:2,baths:1,floor:"أول بلكونة بأسانسير",det:"مطبخ، صالة، موقع مميز جدًا",price:2100000,date:"2026-12-01",n:4,pre:"003",yt:"a4F5I6peLX4"},
+{code:"ALSAFA-002",area:135,dist:"الحي الثاني",loc:"مجاورة ثالثة، جنب موقف الحصري",beds:3,baths:2,floor:"الدور الأول بأسانسير",det:"ريسبشن، مطبخ، بلكونة، عدادات مياه وكهرباء منفصلة",price:3100000,date:"2026-12-01",n:5,pre:"002",yt:"X4I-pMlBsko"},
+{code:"ALSAFA-001",area:160,dist:"الحي الرابع",loc:"مجاورة أولى، 6 أكتوبر",beds:3,baths:2,floor:"أول بلكونة بأسانسير",det:"صالة كبيرة، مطبخ، بلكونة، تاني توكيل",price:3100000,date:"2026-11-29",n:5,pre:"001",yt:"8HHFsGEvZyw"}
+];
+var AR="٠١٢٣٤٥٦٧٨٩";
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"،").replace(/\d/g,function(d){return AR[d]})}
+function num(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+function imgs(u){var a=[];for(var i=1;i<=u.n;i++)a.push("/p"+u.pre+"-"+i+".jpg");return a}
+function title(u){return"شقة "+num(u.area)+" م² - "+u.dist}
+var q="",dist="الكل",app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function home(){
+ var ds=["الكل"];U.forEach(function(u){if(ds.indexOf(u.dist)<0)ds.push(u.dist)});
+ var h='<div class="top"><div class="brand"><img src="/icon-192.png" alt=""><div><b>كتالوج الصفا</b><small>'+CO+'</small></div></div>'+
+ '<input class="search" id="q" type="search" placeholder="ابحث بالكود أو الحي أو المساحة..." value="'+esc(q)+'">'+
+ '<div class="chips">'+ds.map(function(d){return'<button class="chip'+(d===dist?' on':'')+'" data-d="'+d+'">'+d+'</button>'}).join("")+'</div></div><div id="L"></div><div class="foot">'+num(U.length)+' وحدات</div>';
+ app.innerHTML=h;
+ document.getElementById("q").oninput=function(e){q=e.target.value;list()};
+ [].forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){dist=b.dataset.d;home()}});
+ list();
+}
+function list(){
+ var t=q.trim().toLowerCase().replace(/[٠-٩]/g,function(d){return AR.indexOf(d)});
+ var r=U.filter(function(u){return(dist==="الكل"||u.dist===dist)&&(!t||(u.code+" "+u.dist+" "+u.loc+" "+u.det+" "+u.area+" "+u.price+" "+u.floor).toLowerCase().indexOf(t)>=0)});
+ document.getElementById("L").innerHTML=r.length?'<div class="list">'+r.map(function(u){
+  var p=u.n?'<img class="ph" loading="lazy" src="/p'+u.pre+'-1.jpg" alt="">':'<div class="noph">🏠</div>';
+  return'<a class="card" href="#/'+u.code+'">'+p+'<div class="cb"><span class="code">'+u.code+'</span><div class="pr">'+fmt(u.price)+' ج.م</div><div class="ti">'+title(u)+'</div><div class="meta"><span class="tag">🛏 '+num(u.beds)+' غرف</span><span class="tag">🚿 '+num(u.baths)+' حمام</span><span class="tag">'+u.floor.split("،")[0]+'</span></div></div></a>'}).join("")+'</div>':'<div class="empty">مفيش وحدات مطابقة</div>';
+}
+function post(u){return"🏡 شقة للبيع (ريسيل) - "+u.dist+"، "+u.loc+"، أكتوبر\n📐 المساحة: "+u.area+" م²\n🛏 "+u.beds+" غرف\n🚿 "+u.baths+" حمام\n🏢 "+u.floor+"\n"+u.det+"\n💰 مطلوب: "+u.price.toLocaleString("en-US")+" جنيه\n📞 للتواصل: "+PHONE+"\n🔖 كود الوحدة: "+u.code+"\n"+CO}
+function detail(code){
+ var u=U.filter(function(x){return x.code===code})[0];if(!u){location.hash="";return}
+ var im=imgs(u);
+ var g=im.length?'<div class="gal">'+im.map(function(s){return'<img src="'+s+'" alt="">'}).join("")+'</div><div class="dots">'+num(im.length)+' صور - اسحب للتنقل</div>':'<div class="noph">🏠</div><div class="dots">الصور هتتضاف قريب</div>';
+ var rows=[["السعر",fmt(u.price)+" ج.م"],["المساحة",num(u.area)+" م²"],["الغرف",num(u.beds)],["الحمامات",num(u.baths)],["الدور",u.floor],["الحي",u.dist],["الموقع",u.loc],["تاريخ الإضافة",num(u.date)]];
+ app.innerHTML='<div class="det"><div class="bar"><button id="bk">→ رجوع</button><span>'+u.code+'</span></div>'+g+
+ '<div class="box"><div class="pr">'+fmt(u.price)+' ج.م</div><div class="ti">'+title(u)+'</div></div>'+
+ '<div class="act"><a class="btn" href="tel:'+PHONE+'">📞 اتصال</a><a class="btn wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent("عايز أستفسر عن الوحدة "+u.code)+'">واتساب</a>'+
+ (u.yt?'<a class="btn yt full" href="https://youtube.com/shorts/'+u.yt+'">▶ شوف الفيديو على يوتيوب</a>':'')+
+ '<button class="btn cp full" id="cp">📋 انسخ نص البوست</button></div>'+
+ '<div class="box"><h2>التفاصيل</h2>'+rows.map(function(r){return'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'<p>'+u.det+'</p>'+(u.note?'<p>ملاحظة: '+u.note+'</p>':'')+'</div><div class="foot">'+CO+'</div></div>';
+ document.getElementById("bk").onclick=function(){history.length>1?history.back():location.hash=""};
+ document.getElementById("cp").onclick=function(){var t=post(u),b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="✅ اتنسخ"},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();b.textContent="✅ اتنسخ"})};
+ scrollTo(0,0);
+}
+function route(){var h=decodeURIComponent(location.hash.slice(2));h?detail(h):home()}
+addEventListener("hashchange",route);route();
+if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")});
+</script>
+</body>
+</html>
