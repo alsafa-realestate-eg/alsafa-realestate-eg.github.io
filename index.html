@@ -64,6 +64,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sa
 var PHONE="01068405051",WA="201068405051",CO="شركة الصفا للمقاولات والاستثمار العقاري";
 var U=[
 {code:"ALSAFA-005",area:90,dist:"الحي السابع",loc:"مجاورة ثالثة نموذج ب، عمارات الجهاز، ناصية بحري على شارع جمال عبد الناصر شرقي المدرسة الفندقية",beds:2,baths:1,floor:"دور أرضي متأمن حديد بالكامل",det:"غرفتين نوم وريسيبشن L (ممكن 3 غرف)، صالة، مطبخ، 3 عدادات، قريبة من كل الخدمات",price:2250000,date:"2026-12-02",n:3,pre:"005",yt:"JOz2xnZ3KHY"},
+{code:"ALSAFA-007",area:120,dist:"الحي الرابع",loc:"مجاورة 4",beds:2,floor:"الدور الأول بعد الأرضي",det:"غرفتين نوم، صالة، مطبخ، 3 عدادات",price:2200000,date:"2026-12-02",n:3,pre:"007"},
 {code:"ALSAFA-006",area:135,dist:"الحي الخامس",loc:"عقد ثاني، منطقة الفيلات، بالقرب من مسجد ناصر بن حمد",beds:3,baths:2,floor:"الدور الثاني بأسانسير",det:"تشطيب ألترا سوبر لوكس وحصة من الأرض، طرقة توزيع، مطبخ، بلكونة، مرافق منفصلة (عداد مياه خاص، غاز، عداد كهرباء، تليفون أرضي)، عمارة جديدة أول ساكن، فيو مفتوح",price:3250000,date:"2026-12-01",n:5,pre:"006",yt:"bEAUZFKGtVU",note:"فيها توكيلين"},
 {code:"ALSAFA-004",area:110,dist:"الحي الثاني",loc:"المجاورة الثانية",beds:2,baths:1,floor:"الدور الرابع، شقتين في الدور، من غير أسانسير",det:"الشقتين على الشارع، الأوضة والريسبشن على الشارع الرئيسي والأوضة الكبيرة على الجاردن",price:2800000,date:"2026-12-01",n:5,pre:"004",yt:"ACT6taypv-A"},
 {code:"ALSAFA-003",area:115,dist:"الحي الرابع",loc:"مجاورة أولى، دقيقة من المحور المركزي، بجوار جميع الخدمات",beds:2,baths:1,floor:"أول بلكونة بأسانسير",det:"مطبخ، صالة، موقع مميز جدًا",price:2100000,date:"2026-12-01",n:4,pre:"003",yt:"a4F5I6peLX4"},
@@ -92,14 +93,14 @@ function list(){
  var r=U.filter(function(u){return(dist==="الكل"||u.dist===dist)&&(!t||(u.code+" "+u.dist+" "+u.loc+" "+u.det+" "+u.area+" "+u.price+" "+u.floor).toLowerCase().indexOf(t)>=0)});
  document.getElementById("L").innerHTML=r.length?'<div class="list">'+r.map(function(u){
   var p=u.n?'<img class="ph" loading="lazy" src="/p'+u.pre+'-1.jpg" alt="">':'<div class="noph">🏠</div>';
-  return'<a class="card" href="#/'+u.code+'">'+p+'<div class="cb"><span class="code">'+u.code+'</span><div class="pr">'+fmt(u.price)+' ج.م</div><div class="ti">'+title(u)+'</div><div class="meta"><span class="tag">🛏 '+num(u.beds)+' غرف</span><span class="tag">🚿 '+num(u.baths)+' حمام</span><span class="tag">'+u.floor.split("،")[0]+'</span></div></div></a>'}).join("")+'</div>':'<div class="empty">مفيش وحدات مطابقة</div>';
+  return'<a class="card" href="#/'+u.code+'">'+p+'<div class="cb"><span class="code">'+u.code+'</span><div class="pr">'+fmt(u.price)+' ج.م</div><div class="ti">'+title(u)+'</div><div class="meta"><span class="tag">🛏 '+num(u.beds)+' غرف</span>'+(u.baths?'<span class="tag">🚿 '+num(u.baths)+' حمام</span>':'')+'<span class="tag">'+u.floor.split("،")[0]+'</span></div></div></a>'}).join("")+'</div>':'<div class="empty">مفيش وحدات مطابقة</div>';
 }
-function post(u){return"🏡 شقة للبيع (ريسيل) - "+u.dist+"، "+u.loc+"، أكتوبر\n📐 المساحة: "+u.area+" م²\n🛏 "+u.beds+" غرف\n🚿 "+u.baths+" حمام\n🏢 "+u.floor+"\n"+u.det+"\n💰 مطلوب: "+u.price.toLocaleString("en-US")+" جنيه\n📞 للتواصل: "+PHONE+"\n🔖 كود الوحدة: "+u.code+"\n"+CO}
+function post(u){return"🏡 شقة للبيع (ريسيل) - "+u.dist+"، "+u.loc+"، أكتوبر\n📐 المساحة: "+u.area+" م²\n🛏 "+u.beds+" غرف\n"+(u.baths?"🚿 "+u.baths+" حمام\n":"")+"🏢 "+u.floor+"\n"+u.det+"\n💰 مطلوب: "+u.price.toLocaleString("en-US")+" جنيه\n📞 للتواصل: "+PHONE+"\n🔖 كود الوحدة: "+u.code+"\n"+CO}
 function detail(code){
  var u=U.filter(function(x){return x.code===code})[0];if(!u){location.hash="";return}
  var im=imgs(u);
  var g=im.length?'<div class="gal">'+im.map(function(s){return'<img src="'+s+'" alt="">'}).join("")+'</div><div class="dots">'+num(im.length)+' صور - اسحب للتنقل</div>':'<div class="noph">🏠</div><div class="dots">الصور هتتضاف قريب</div>';
- var rows=[["السعر",fmt(u.price)+" ج.م"],["المساحة",num(u.area)+" م²"],["الغرف",num(u.beds)],["الحمامات",num(u.baths)],["الدور",u.floor],["الحي",u.dist],["الموقع",u.loc],["تاريخ الإضافة",num(u.date)]];
+ var rows=[["السعر",fmt(u.price)+" ج.م"],["المساحة",num(u.area)+" م²"],["الغرف",num(u.beds)],].concat(u.baths?[["الحمامات",num(u.baths)]]:[]).concat([["الدور",u.floor],["الحي",u.dist],["الموقع",u.loc],["تاريخ الإضافة",num(u.date)]]);
  app.innerHTML='<div class="det"><div class="bar"><button id="bk">→ رجوع</button><span>'+u.code+'</span></div>'+g+
  '<div class="box"><div class="pr">'+fmt(u.price)+' ج.م</div><div class="ti">'+title(u)+'</div></div>'+
  '<div class="act"><a class="btn" href="tel:'+PHONE+'">📞 اتصال</a><a class="btn wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent("عايز أستفسر عن الوحدة "+u.code)+'">واتساب</a>'+
