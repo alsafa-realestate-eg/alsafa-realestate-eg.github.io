@@ -72,6 +72,7 @@ var U=[
 {code:"ALSAFA-002",area:135,dist:"الحي الثاني",loc:"مجاورة ثالثة، جنب موقف الحصري",beds:3,baths:2,floor:"الدور الأول بأسانسير",det:"ريسبشن، مطبخ، بلكونة، عدادات مياه وكهرباء منفصلة",price:3100000,date:"2026-12-01",n:5,pre:"002",yt:"X4I-pMlBsko"},
 {code:"ALSAFA-001",area:160,dist:"الحي الرابع",loc:"مجاورة أولى، 6 أكتوبر",beds:3,baths:2,floor:"أول بلكونة بأسانسير",det:"صالة كبيرة، مطبخ، بلكونة، تاني توكيل",price:3100000,date:"2026-11-29",n:5,pre:"001",yt:"8HHFsGEvZyw"}
 ];
+U.sort(function(a,b){return a.code<b.code?-1:a.code>b.code?1:0});
 var AR="٠١٢٣٤٥٦٧٨٩";
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"،").replace(/\d/g,function(d){return AR[d]})}
 function num(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
