@@ -15,12 +15,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;min-height:100%}
+html,body{margin:0;width:100%;min-height:100%;background:#07080a}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:18px;line-height:1.5;background:#07080a;color:#ece7da;padding-bottom:110px}
 .top{position:sticky;top:0;z-index:10;background:#000;color:#f4efe3;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;border-bottom:1px solid #d4af3755;box-shadow:0 2px 16px #000c}
-.brand{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
-.brand img{width:auto;height:70px}
-.brand .wm{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;letter-spacing:.14em;color:#d4af37;direction:ltr;line-height:1.25;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px}
+.brand img{width:auto;height:74px}
+.brand .lk{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand .lk b{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;color:#d4af37;letter-spacing:.12em;direction:ltr}
+.brand .lk span{font-family:Georgia,"Times New Roman",serif;font-size:12px;font-weight:700;letter-spacing:.34em;color:#c9a43a;direction:ltr;margin-top:7px}
 .search{width:100%;margin-top:10px;font:inherit;font-size:18px;padding:13px 14px;border:1px solid #d4af3744;border-radius:12px;background:#131518;color:#f2eee4}
 .search::placeholder{color:#8d8574}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
@@ -104,7 +106,7 @@ var q="",dist="الكل",app=document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function home(){
  var ds=["الكل"];U.forEach(function(u){if(ds.indexOf(u.dist)<0)ds.push(u.dist)});
- var h='<div class="top"><div class="brand"><img src="/logo.png" alt="ALSAFA REAL-ESTATE"><div class="wm">ALSAFA REAL-ESTATE</div></div>'+
+ var h='<div class="top"><div class="brand"><img src="/logo.png" alt="ALSAFA"><div class="lk"><b>ALSAFA</b><span>REAL ESTATE</span></div></div>'+
  '<input class="search" id="q" type="search" placeholder="ابحث بالكود أو الحي أو المساحة..." value="'+esc(q)+'">'+
  '<div class="chips">'+ds.map(function(d){return'<button class="chip'+(d===dist?' on':'')+'" data-d="'+d+'">'+d+'</button>'}).join("")+'</div></div><div id="L"></div><div class="foot">'+num(U.length)+' وحدات</div>';
  app.innerHTML=h;
