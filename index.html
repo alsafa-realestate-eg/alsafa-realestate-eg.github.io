@@ -19,7 +19,7 @@ html,body{margin:0;width:100%;min-height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:18px;line-height:1.5;background:#f3f4f7;color:#14213d;padding-bottom:110px}
 .top{position:sticky;top:0;z-index:10;background:#0b1f3f;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;box-shadow:0 2px 8px #0004}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:62px;height:62px;border-radius:14px;box-shadow:0 0 0 2px #d4af3766}
+.brand img{width:auto;height:96px}
 .brand b{font-size:21px;display:block;color:#d4af37}
 .brand small{font-size:14px;opacity:.85}
 .search{width:100%;margin-top:10px;font:inherit;font-size:18px;padding:13px 14px;border:0;border-radius:12px;background:#fff;color:#14213d}
@@ -104,7 +104,7 @@ var q="",dist="الكل",app=document.getElementById("app");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function home(){
  var ds=["الكل"];U.forEach(function(u){if(ds.indexOf(u.dist)<0)ds.push(u.dist)});
- var h='<div class="top"><div class="brand"><img src="/logo.png" alt="شركة الصفا"><div><b>كتالوج الصفا</b><small>'+CO+'</small></div></div>'+
+ var h='<div class="top"><div class="brand"><img src="/logo.png" alt="شركة الصفا للمقاولات والاستثمار العقاري"><div><b>كتالوج الصفا</b><small>'+CO+'</small></div></div>'+
  '<input class="search" id="q" type="search" placeholder="ابحث بالكود أو الحي أو المساحة..." value="'+esc(q)+'">'+
  '<div class="chips">'+ds.map(function(d){return'<button class="chip'+(d===dist?' on':'')+'" data-d="'+d+'">'+d+'</button>'}).join("")+'</div></div><div id="L"></div><div class="foot">'+num(U.length)+' وحدات</div>';
  app.innerHTML=h;
