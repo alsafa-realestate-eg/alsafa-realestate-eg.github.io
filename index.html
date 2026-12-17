@@ -53,6 +53,13 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sa
 .btn{display:block;text-align:center;font:inherit;font-size:19px;font-weight:700;padding:15px;border-radius:14px;border:0;text-decoration:none;color:#fff;background:#0b1f3f}
 .btn.wa{background:#1fa855}.btn.yt{background:#d62828}.btn.cp{background:#d4af37;color:#0b1f3f}
 .full{grid-column:1/-1}
+.qrbox{background:#fff;margin:12px 14px;border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px}
+.qrbox .qr{width:124px;height:124px;flex:none;background:#fff;border-radius:8px;overflow:hidden}
+.qrbox .qr svg{width:100%;height:100%;display:block}
+.qrbox .qt{font-size:17px;line-height:1.45;color:#14213d}
+.qrbox .qt b{display:block;font-size:18px;color:#0b1f3f}
+.qrbox .qt span{display:block;font-size:15px;color:#667;margin-top:3px}
+.qrbox .qt i{direction:ltr;font-style:normal;font-weight:700;color:#0b1f3f}
 .foot{text-align:center;color:#778;font-size:14px;padding:10px}
 @media(min-width:760px){.list{grid-template-columns:repeat(2,1fr);max-width:1100px;margin:auto}.det{max-width:760px;margin:auto}}
 @media(min-width:1100px){.list{grid-template-columns:repeat(3,1fr)}}
@@ -123,10 +130,23 @@ function detail(code){
  '<div class="act"><a class="btn" href="tel:'+PHONE+'">📞 اتصال</a><a class="btn wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent("عايز أستفسر عن الوحدة "+u.code)+'">واتساب</a>'+
  (u.yt?'<a class="btn yt full" href="https://youtube.com/shorts/'+u.yt+'">▶ شوف الفيديو على يوتيوب</a>':'')+
  '<button class="btn cp full" id="cp">📋 انسخ نص البوست</button></div>'+
+ '<div class="qrbox"><div class="qr" id="qr"></div><div class="qt"><b>امسح الكود وكلّمنا واتساب</b><span>عن الوحدة <i>'+u.code+'</i></span></div></div>'+
  '<div class="box"><h2>التفاصيل</h2>'+rows.map(function(r){return'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'<p>'+u.det+'</p>'+(u.note?'<p>ملاحظة: '+u.note+'</p>':'')+'</div><div class="foot">'+CO+'</div></div>';
  document.getElementById("bk").onclick=function(){history.length>1?history.back():location.hash=""};
  document.getElementById("cp").onclick=function(){var t=post(u),b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="✅ اتنسخ"},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();b.textContent="✅ اتنسخ"})};
+ qrUnit(u.code);
  scrollTo(0,0);
+}
+function qrUnit(code){
+ var box=document.getElementById("qr");if(!box)return;
+ var url="https://wa.me/"+WA+"?text="+encodeURIComponent("مهتم بالوحدة "+code);
+ function draw(){try{var q=qrcode(0,"M");q.addData(url);q.make();
+  box.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true}).replace('fill="black"','fill="#0b1f3f"');
+ }catch(e){var w=box.parentNode;if(w)w.style.display="none"}}
+ if(window.qrcode){(window.requestAnimationFrame||setTimeout)(draw);return}
+ var sc=document.createElement("script");sc.src="/qr.js";sc.onload=draw;
+ sc.onerror=function(){var w=box.parentNode;if(w)w.style.display="none"};
+ document.head.appendChild(sc);
 }
 function route(){var h=decodeURIComponent(location.hash.slice(2));h?detail(h):home()}
 addEventListener("hashchange",route);route();
